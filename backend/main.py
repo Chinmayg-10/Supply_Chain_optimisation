@@ -5,6 +5,7 @@ from services.data_service import (
     load_inventory,
     load_stores
 )
+from routes.dashboard import router as dashboard_router
 app = FastAPI(
     title="Supply Chain Optimization API",
     description="Retail Demand Forecasting and Inventory Planning",
@@ -31,3 +32,4 @@ def test_data():
         "inventory_records": len(load_inventory()),
         "total_stores": len(load_stores())
     }
+app.include_router(dashboard_router)
