@@ -1,5 +1,10 @@
 from fastapi import FastAPI
-
+from services.data_service import (
+    load_historical_sales,
+    load_forecasts,
+    load_inventory,
+    load_stores
+)
 app = FastAPI(
     title="Supply Chain Optimization API",
     description="Retail Demand Forecasting and Inventory Planning",
@@ -16,3 +21,13 @@ def root():
 @app.get("/health")
 def health_check():
     return {"status": "healthy"}
+
+@app.get("/api/test-data")
+def test_data():
+
+    return {
+        "historical_records": len(load_historical_sales()),
+        "forecast_records": len(load_forecasts()),
+        "inventory_records": len(load_inventory()),
+        "total_stores": len(load_stores())
+    }
