@@ -11,6 +11,7 @@ from routes.sales import router as sales_router
 from routes.forecast import router as forecasts_router
 from routes.inventory import router as inventory_router
 from routes.ml import router as ml_router
+from routes.reports import router as reports_router
 app = FastAPI(
     title="Supply Chain Optimization API",
     description="Retail Demand Forecasting and Inventory Planning",
@@ -43,3 +44,4 @@ app.include_router(sales_router)
 app.include_router(forecasts_router)
 app.include_router(inventory_router)
 app.include_router(ml_router)
+app.include_router(reports_router)
