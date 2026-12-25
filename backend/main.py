@@ -8,6 +8,7 @@ from services.data_service import (
 from routes.dashboard import router as dashboard_router
 from routes.stores import router as stores_router
 from routes.sales import router as sales_router
+from routes.forecast import router as forecasts_router
 app = FastAPI(
     title="Supply Chain Optimization API",
     description="Retail Demand Forecasting and Inventory Planning",
@@ -37,3 +38,4 @@ def test_data():
 app.include_router(dashboard_router)
 app.include_router(stores_router)
 app.include_router(sales_router)
+app.include_router(forecasts_router)
