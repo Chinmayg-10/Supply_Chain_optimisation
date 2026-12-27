@@ -22,3 +22,5 @@ node_modules/
 
 # IDE settings
 .vscode/
+venv/
+venv313/
