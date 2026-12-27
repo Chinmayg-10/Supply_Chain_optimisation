@@ -1,4 +1,9 @@
 from fastapi import FastAPI
+from utils.config import (
+    APP_NAME,
+    APP_VERSION,
+    FRONTEND_URL
+)
 from services.data_service import (
     load_historical_sales,
     load_forecasts,
@@ -13,24 +18,27 @@ from routes.inventory import router as inventory_router
 from routes.ml import router as ml_router
 from routes.reports import router as reports_router
 from routes.predictions import router as predictions_router
+from fastapi.middleware.cors import CORSMiddleware
 app = FastAPI(
-    title="Supply Chain Optimization API",
+    title=APP_NAME,
     description="Retail Demand Forecasting and Inventory Planning",
-    version="1.0.0"
+    version=APP_VERSION
 )
 
-@app.get("/")
+@app.get("/", tags=["System"])
 def root():
+
     return {
-        "message": "Supply Chain Optimization API",
+        "message": APP_NAME,
+        "version": APP_VERSION,
         "status": "running"
     }
 
-@app.get("/health")
+@app.get("/health", tags=["System"])
 def health_check():
     return {"status": "healthy"}
 
-@app.get("/api/test-data")
+@app.get("/api/test-data", tags=["System"])
 def test_data():
 
     return {
@@ -47,3 +55,13 @@ app.include_router(inventory_router)
 app.include_router(ml_router)
 app.include_router(reports_router)
 app.include_router(predictions_router)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        FRONTEND_URL,
+        "http://127.0.0.1:5173"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
