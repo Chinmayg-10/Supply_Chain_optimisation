@@ -16,6 +16,43 @@ def get_model_metrics():
     return metrics.round(4).to_dict(
         orient="records"
     )
+def feature_category(feature):
+
+    if feature.endswith("_Missing"):
+        return "Missing Indicators"
+
+    elif feature.startswith("Sales_Lag"):
+        return "Lag Features"
+
+    elif feature.startswith("Rolling"):
+        return "Rolling Features"
+
+    elif feature.startswith("MarkDown"):
+        return "Promotional Features"
+
+    elif feature in [
+        "Year", "Month", "Week",
+        "Day", "Quarter", "DayOfWeek"
+    ]:
+        return "Date Features"
+
+    elif feature in [
+        "CPI", "Unemployment", "Fuel_Price"
+    ]:
+        return "Economic Features"
+
+    elif feature in ["Store", "Dept", "Size"] \
+            or feature.startswith("Type_"):
+        return "Store and Department Features"
+
+    elif feature == "IsHoliday":
+        return "Holiday Features"
+
+    elif feature == "Temperature":
+        return "Weather Features"
+
+    else:
+        return "Other Features"
 def get_best_model():
 
     metrics = load_model_metrics()
@@ -64,6 +101,11 @@ def get_feature_importance(top_n=15):
 def get_feature_categories():
 
     importance = load_feature_importance().copy()
+
+    if "Category" not in importance.columns:
+        importance["Category"] = (
+            importance["Feature"].apply(feature_category)
+        )
 
     categories = importance.groupby("Category").agg(
         Total_Importance=("Importance", "sum"),

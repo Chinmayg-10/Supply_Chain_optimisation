@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+}
+
+:root {
+  --radius: 8px;
+  --background: #f7f8fa;
+  --foreground: #172536;
+  --card: #ffffff;
+  --card-foreground: #172536;
+  --primary: #2563c9;
+  --primary-foreground: #ffffff;
+  --secondary: #eaf1fa;
+  --secondary-foreground: #28577f;
+  --muted: #edf2f8;
+  --muted-foreground: #64758a;
+  --accent: #eaf4ff;
+  --accent-foreground: #1859ac;
+  --destructive: #c2413a;
+  --border: #e1e7ee;
+  --input: #d8e2ed;
+  --ring: #83b5ed;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply m-0 min-w-[320px] bg-background font-sans text-foreground antialiased;
+  }
+  button:not(:disabled),
+  select:not(:disabled) {
+    @apply cursor-pointer;
+  }
+  a:focus-visible {
+    @apply rounded-md outline-2 outline-offset-2 outline-ring;
+  }
+  label {
+    @apply flex min-w-0 flex-col gap-1.5 text-sm font-medium;
+  }
+  svg {
+    @apply shrink-0;
+  }
+}
